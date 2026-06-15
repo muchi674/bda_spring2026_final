@@ -7,7 +7,7 @@ turns aggregated user interactions into a real-time market-sentiment signal.**
 > Big Data Systems · Spring 2026 · National Taiwan University — Final Project
 > *Design a system that monetizes data.*
 
-- **GitHub:** https://github.com/muchi674/bda_fall2026_final
+- **GitHub:** https://github.com/muchi674/bda_spring2026_final
 
 ---
 

@@ -3,7 +3,7 @@
 **Big Data Systems · Spring 2026 · National Taiwan University — Final Project**
 
 - **Student ID:** R14922185
-- **GitHub repository:** https://github.com/muchi674/bda_fall2026_final
+- **GitHub repository:** <https://github.com/muchi674/bda_spring2026_final>
 
 > **What it is, in one sentence.** StockSense TW turns the metrics a Taiwanese
 > retail investor already half-ignores into a *personalized, plain-language*
