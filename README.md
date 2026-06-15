@@ -24,20 +24,12 @@ sentiment per stock, bullish share, and a "crowd-vs-model" over-confidence gap �
 a signal that doesn't exist cleanly anywhere else.
 
 See [`report/REPORT.md`](report/REPORT.md) for the full business + technical
-write-up, and [`docs/architecture.md`](docs/architecture.md) for the diagram.
+write-up, and [`docs/architecture.md`](docs/architecture.md) for component
+rationale and scalability notes.
 
 ## Architecture
 
-```
-FinMind / sample ─► Producer ─► [Redpanda: stock.metrics.raw] ─► Metrics consumer ─► Postgres
-                                                                                       │  ▲
-                                                       Refinement layer (batch) ◄───────┘  │
-                                                  cross-sectional ranks, momentum, vol ────┘
- User ─► Streamlit ─HTTP─► FastAPI ─► Claude (user's BYO key) ─► structured analysis        │
-   ▲                          │           (grounded in refined signals)                    │
-   └─ crowd sentiment ◄───────┴─► [Redpanda: user.interactions] ─► Sentiment consumer ──────┘
-       + B2B data feed                                              (windowed aggregation)
-```
+![StockSense TW end-to-end architecture](report/architecture.svg)
 
 **Why this isn't just an LLM wrapper:** two refinement stages turn commodity
 inputs into things you can't get by pasting raw numbers into a chatbot — (1) a
