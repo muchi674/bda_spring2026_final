@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 600" font-family="-apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="7.5" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#44505c"/>
+    </marker>
+    <marker id="arrG" markerWidth="10" markerHeight="10" refX="7.5" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#2e8b57"/>
+    </marker>
+    <marker id="arrP" markerWidth="10" markerHeight="10" refX="7.5" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L7.5,3 L0,6 z" fill="#7b5cd6"/>
+    </marker>
+    <style>
+      .box   { rx:9; }
+      .title { font-size:13px; font-weight:600; fill:#1f2a36; }
+      .sub   { font-size:9.5px; fill:#5a6573; }
+      .stage { font-size:11px; font-weight:700; fill:#9aa6b2; letter-spacing:1.2px; }
+      .lbl   { font-size:9px; fill:#54606c; stroke:#ffffff; stroke-width:3; paint-order:stroke; }
+      .lblG  { font-size:9px; fill:#2e7d4f; stroke:#ffffff; stroke-width:3; paint-order:stroke; }
+      .lblP  { font-size:9px; fill:#6a4cc0; stroke:#ffffff; stroke-width:3; paint-order:stroke; }
+      .edge  { stroke:#44505c; stroke-width:1.6; fill:none; }
+      .edgeG { stroke:#2e8b57; stroke-width:1.8; fill:none; }
+      .edgeP { stroke:#7b5cd6; stroke-width:1.6; fill:none; }
+    </style>
+  </defs>
+
+  <!-- background bands -->
+  <rect x="8"  y="44"  width="812" height="214" rx="12" fill="#f4f8ff"/>
+  <rect x="8"  y="296" width="812" height="232" rx="12" fill="#f3faf4"/>
+  <text class="stage" x="22" y="62">INGESTION  ·  BATCH REFINEMENT</text>
+  <text class="stage" x="22" y="314">DELIVERY  ·  PERSONALIZATION  ·  SENTIMENT FEEDBACK LOOP</text>
+  <text class="stage" x="926" y="60" text-anchor="middle">SHARED SQL STORE</text>
+
+  <!-- ============ EDGES (drawn first, under boxes) ============ -->
+  <!-- ingestion chain -->
+  <line class="edge" x1="188" y1="99"  x2="216" y2="99"  marker-end="url(#arr)"/>
+  <line class="edge" x1="380" y1="99"  x2="408" y2="99"  marker-end="url(#arr)"/>
+  <line class="edge" x1="572" y1="99"  x2="600" y2="99"  marker-end="url(#arr)"/>
+  <line class="edge" x1="764" y1="99"  x2="836" y2="99"  marker-end="url(#arr)"/>
+  <!-- refinement read/write -->
+  <line class="edge" x1="836" y1="206" x2="764" y2="206" marker-end="url(#arr)"/>
+  <line class="edge" x1="764" y1="230" x2="836" y2="230" marker-end="url(#arr)"/>
+  <text class="lbl"  x="800" y="198" text-anchor="middle">read</text>
+  <text class="lbl"  x="800" y="248" text-anchor="middle">write features</text>
+  <!-- serving reads -->
+  <line class="edge" x1="836" y1="359" x2="572" y2="359" marker-end="url(#arr)"/>
+  <text class="lbl"  x="704" y="352" text-anchor="middle">reads metrics · features · sentiment</text>
+  <!-- user <-> ui <-> api -->
+  <line class="edge" x1="188" y1="359" x2="216" y2="359" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line class="edge" x1="380" y1="359" x2="408" y2="359" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text class="lbl"  x="394" y="351" text-anchor="middle">HTTP</text>
+  <!-- api <-> claude (purple) -->
+  <polyline class="edgeP" points="460,388 460,416 298,416 298,448" marker-start="url(#arrP)" marker-end="url(#arrP)"/>
+  <text class="lblP" x="380" y="411" text-anchor="middle">prompt / analysis</text>
+  <!-- api -> interactions topic -> sentiment consumer -> store (green loop) -->
+  <line class="edgeG" x1="520" y1="388" x2="520" y2="448" marker-end="url(#arrG)"/>
+  <text class="lblG" x="526" y="421" text-anchor="start">emit interaction</text>
+  <line class="edgeG" x1="572" y1="477" x2="600" y2="477" marker-end="url(#arrG)"/>
+  <line class="edgeG" x1="764" y1="477" x2="836" y2="477" marker-end="url(#arrG)"/>
+  <text class="lblG" x="700" y="470" text-anchor="middle">write sentiment</text>
+  <!-- b2b feed out of store (green dashed) -->
+  <line class="edgeG" x1="926" y1="506" x2="926" y2="544" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
+
+  <!-- ============ BOXES ============ -->
+  <!-- top row -->
+  <g>
+    <rect class="box" x="24"  y="70" width="164" height="58" rx="9" fill="#eef2f6" stroke="#8a97a3"/>
+    <text class="title" x="106" y="94"  text-anchor="middle">Data sources</text>
+    <text class="sub"   x="106" y="110" text-anchor="middle">FinMind · offline snapshot</text>
+  </g>
+  <g>
+    <rect class="box" x="216" y="70" width="164" height="58" rx="9" fill="#ffffff" stroke="#6b7884"/>
+    <text class="title" x="298" y="98"  text-anchor="middle">Ingestion producer</text>
+    <text class="sub"   x="298" y="113" text-anchor="middle">stocksense-ingest</text>
+  </g>
+  <g>
+    <rect class="box" x="408" y="70" width="164" height="58" rx="9" fill="#fff3e0" stroke="#e08a00"/>
+    <text class="title" x="490" y="94"  text-anchor="middle">Kafka topic</text>
+    <text class="sub"   x="490" y="110" text-anchor="middle">stock.metrics.raw</text>
+  </g>
+  <g>
+    <rect class="box" x="600" y="70" width="164" height="58" rx="9" fill="#ffffff" stroke="#6b7884"/>
+    <text class="title" x="682" y="94"  text-anchor="middle">Metrics consumer</text>
+    <text class="sub"   x="682" y="110" text-anchor="middle">stream → store</text>
+  </g>
+  <!-- refinement -->
+  <g>
+    <rect class="box" x="600" y="188" width="164" height="58" rx="9" fill="#ffffff" stroke="#6b7884"/>
+    <text class="title" x="682" y="212" text-anchor="middle">Refinement (batch)</text>
+    <text class="sub"   x="682" y="228" text-anchor="middle">ranks · momentum · vol</text>
+  </g>
+  <!-- postgres (shared store) -->
+  <g>
+    <rect class="box" x="836" y="70" width="180" height="436" rx="12" fill="#e7f0fb" stroke="#2f6db0"/>
+    <text class="title" x="926" y="100" text-anchor="middle" font-size="15">PostgreSQL</text>
+    <text class="sub"   x="926" y="250" text-anchor="middle">prices · metrics</text>
+    <text class="sub"   x="926" y="270" text-anchor="middle">features</text>
+    <text class="sub"   x="926" y="290" text-anchor="middle">interactions</text>
+    <text class="sub"   x="926" y="310" text-anchor="middle">sentiment</text>
+  </g>
+  <!-- serving row -->
+  <g>
+    <rect class="box" x="24"  y="330" width="164" height="58" rx="9" fill="#eef2f6" stroke="#8a97a3"/>
+    <text class="title" x="106" y="364" text-anchor="middle">Retail investor</text>
+  </g>
+  <g>
+    <rect class="box" x="216" y="330" width="164" height="58" rx="9" fill="#ffffff" stroke="#6b7884"/>
+    <text class="title" x="298" y="364" text-anchor="middle">Streamlit dashboard</text>
+  </g>
+  <g>
+    <rect class="box" x="408" y="330" width="164" height="58" rx="9" fill="#ffffff" stroke="#6b7884"/>
+    <text class="title" x="490" y="364" text-anchor="middle">FastAPI service</text>
+  </g>
+  <!-- feedback row -->
+  <g>
+    <rect class="box" x="216" y="448" width="164" height="58" rx="9" fill="#efe9ff" stroke="#7b5cd6"/>
+    <text class="title" x="298" y="472" text-anchor="middle">Claude</text>
+    <text class="sub"   x="298" y="488" text-anchor="middle">user's BYO key</text>
+  </g>
+  <g>
+    <rect class="box" x="408" y="448" width="164" height="58" rx="9" fill="#fff3e0" stroke="#e08a00"/>
+    <text class="title" x="490" y="472" text-anchor="middle">Kafka topic</text>
+    <text class="sub"   x="490" y="488" text-anchor="middle">user.interactions</text>
+  </g>
+  <g>
+    <rect class="box" x="600" y="448" width="164" height="58" rx="9" fill="#ffffff" stroke="#6b7884"/>
+    <text class="title" x="682" y="472" text-anchor="middle">Sentiment consumer</text>
+    <text class="sub"   x="682" y="488" text-anchor="middle">windowed aggregation</text>
+  </g>
+  <!-- b2b feed pill -->
+  <g>
+    <rect class="box" x="836" y="544" width="180" height="38" rx="19" fill="#eaf6ee" stroke="#2e8b57"/>
+    <text class="title" x="926" y="562" text-anchor="middle" font-size="11" fill="#2e7d4f">B2B data feed</text>
+    <text class="sub"   x="926" y="575" text-anchor="middle" fill="#2e7d4f">/sentiment/feed · CSV/JSON</text>
+  </g>
+
+  <!-- legend -->
+  <g>
+    <line x1="26" y1="549" x2="50" y2="549" class="edgeG"/>
+    <text class="sub" x="56" y="552">Sentiment aggregation loop — the saleable data asset</text>
+    <line x1="26" y1="566" x2="50" y2="566" class="edge"/>
+    <text class="sub" x="56" y="569">Ingestion + per-user personalization flow</text>
+    <line x1="26" y1="583" x2="50" y2="583" class="edgeP"/>
+    <text class="sub" x="56" y="586">LLM analysis call (user's own key)</text>
+  </g>
+</svg>

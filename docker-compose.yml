@@ -1,0 +1,81 @@
+# StockSense TW — infrastructure (message queue + SQL store)
+# Bring up with:  docker compose up -d
+#
+# Redpanda is a Kafka-API-compatible broker (drop-in for Kafka) chosen for its
+# single-binary, low-memory footprint — ideal for a laptop demo while still
+# exercising the exact same producer/consumer code a real Kafka cluster would.
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v24.1.7
+    container_name: stocksense-redpanda
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=1G
+      - --overprovisioned
+      - --node-id=0
+      - --check=false
+      # Advertise two listeners: one for traffic inside the docker network
+      # (redpanda:9092) and one for the host machine (localhost:19092).
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+    ports:
+      - "19092:19092"   # Kafka API for host-side producers/consumers
+      - "9644:9644"     # Admin/metrics
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Web UI for inspecting topics/messages — handy for the demo, optional.
+  redpanda-console:
+    image: redpandadata/console:v2.5.2
+    container_name: stocksense-redpanda-console
+    depends_on:
+      - redpanda
+    ports:
+      - "8080:8080"
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: stocksense-postgres
+    environment:
+      POSTGRES_DB: stocksense
+      POSTGRES_USER: stocksense
+      POSTGRES_PASSWORD: stocksense
+    ports:
+      # Host port is configurable to avoid clashing with a local Postgres.
+      # If you already run Postgres on 5432, set POSTGRES_HOST_PORT=5433 (and
+      # POSTGRES_PORT=5433 in your .env so the app connects to the right port).
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - stocksense-pgdata:/var/lib/postgresql/data
+      # Auto-apply the schema on first init.
+      - ./src/stocksense/data/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stocksense -d stocksense"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # One-shot job that creates the Kafka topics once the broker is healthy.
+  topic-init:
+    image: redpandadata/redpanda:v24.1.7
+    container_name: stocksense-topic-init
+    depends_on:
+      redpanda:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        rpk topic create stock.metrics.raw user.interactions \
+          --brokers redpanda:9092 -p 3 -r 1 || true
+    restart: "no"
+
+volumes:
+  stocksense-pgdata:

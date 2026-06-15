@@ -1,0 +1,4 @@
+# For users who prefer a plain venv (python -m venv) or uv instead of conda.
+# Installs the project in editable mode along with all dependencies.
+# Usage:  pip install -r requirements.txt
+-e .

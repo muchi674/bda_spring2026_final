@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stocksense-tw"
+version = "0.1.0"
+description = "StockSense TW — an agentic Taiwan-stock analytics platform that monetizes personalized investment knowledge and aggregated market sentiment."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "streamlit>=1.31",
+    "anthropic>=0.45",
+    "confluent-kafka>=2.3",
+    "psycopg2-binary>=2.9",
+    "requests>=2.31",
+    "pandas>=2.1",
+    "python-dotenv>=1.0",
+    "pydantic>=2.5",
+    "plotly>=5.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.3"]
+
+[project.scripts]
+stocksense-ingest = "stocksense.ingestion.producer:main"
+stocksense-metrics-consumer = "stocksense.stream.metrics_consumer:main"
+stocksense-sentiment-consumer = "stocksense.stream.sentiment_consumer:main"
+stocksense-build-features = "stocksense.features:main"
+stocksense-api = "stocksense.api.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stocksense = ["data/*.sql", "data/*.json"]

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+.env
+*.local.env
+
+# Secrets — never commit a real API key
+**/secrets/*
+!**/secrets/.gitkeep
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Data artifacts generated at runtime (sample inputs ARE committed under src/stocksense/data)
+demand/output/
+*.parquet
